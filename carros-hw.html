@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Carritos hechos con Amor para ti</title>
+  <style>
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #000000de;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      color: #000000.;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 20px;
+      max-width: 1000px;
+      width: 100%;
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 2.0s ease, box-shadow 2.0s ease;
+      position: relative;
+    }
+    .card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgb(249, 249, 249);
+    }
+    .card img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .card-label {
+      padding: 12px;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    /* Mensaje estilo “toast romántico” */
+    #toast {
+      position: fixed;
+      left: 50%;
+      bottom: 30px;
+      transform: translateX(-50%) translateY(100px);
+      background-color: rgba(255, 251, 0, 0.95);
+      color: #000000;
+      padding: 18px 24px;
+      border-radius: 24px;
+      box-shadow: 0 4px 12px rgba(11, 247, 11, 0.2);
+      opacity: 0;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+      z-index: 1000;
+      font-size: 1.1rem;
+      text-align: center;
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+  </style>
+</head>
+<body></body>
+
+
+  <div class="grid" id="grid">
+
+    <div class="card" tabindex="0" data-message="Eres mi alegría en cada curva ❤️">
+      <img src="c:\Users\byron\Downloads\carro_HW_1.jpg" alt="Hot Wheels 1 empaquetado"/>
+      <div class="card-label">Mustang Rojo</div>
+    </div>
+
+    <div class="card" tabindex="0" data-message="Cada momento contigo acelera mi corazón 💓">
+      <img src="c:\Users\byron\Downloads\carro_HW_2.jpg" alt="Hot Wheels 2 empaquetado"/>
+      <div class="card-label">Camión Azul</div>
+    </div>
+
+    <div class="card" tabindex="0" data-message="Tu amor me lleva más lejos que cualquier pista 🚗💕">
+      <img src="c:\Users\byron\Downloads\carro_HW_3.jpg" alt="Hot Wheels 3 empaquetado"/>
+      <div class="card-label">Rayo Dorado</div>
+    </div>
+
+    <div class="card" tabindex="0" data-message="Contigo cada segundo vale la velocidad del viento 🌬️">
+      <img src="c:\Users\byron\Downloads\carro_HW_4.jpg" alt="Hot Wheels 4 empaquetado"/>
+      <div class="card-label">Coche Verde</div>
+    </div>
+
+  </div>
+
+  <div id="toast"></div>
+
+  <script>
+    const cards = document.querySelectorAll('.card');
+    const toast = document.getElementById('toast');
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+
+    cards.forEach(card => {
+      const msg = card.getAttribute('data-message');
+      card.addEventListener('click', () => {
+        showToast(msg);
+      });
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          showToast(msg);
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
